@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Body Scent — น้ำหอมฉีดตัวและโรลออน</title>
+  <meta name="description" content="Body Scent น้ำหอมฉีดตัวและโรลออน เลือกกลิ่นตามอารมณ์ของคุณ Fresh, Sweet, Confident, Romance">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* เฉพาะหน้าแรก */
+    .hero--full {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 73px);
+      min-height: calc(100svh - 73px);
+      padding: var(--space-6) 0;
+    }
+
+    .hero--full h1 {
+      font-size: clamp(2.4rem, 6.5vw, 4.8rem);
+      line-height: 1.25;
+      max-width: 14em;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-3);
+    }
+
+    .mood-card {
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-4) var(--space-3);
+      background-color: var(--color-white);
+      border: 1px solid var(--color-line);
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .mood-card:hover {
+      border-color: var(--color-gold-soft);
+      transform: translateY(-3px);
+      color: inherit;
+    }
+
+    .mood-card .mood-dot {
+      width: 10px;
+      height: 10px;
+      margin: 0 0 var(--space-3);
+    }
+
+    .mood-card h3 {
+      margin-bottom: 0;
+    }
+
+    .mood-card p {
+      flex: 1;
+      margin-bottom: var(--space-3);
+      font-size: 0.9rem;
+    }
+
+    .mood-card__link {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-gold-deep);
+    }
+
+    @media (max-width: 900px) {
+      .mood-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .mood-grid { grid-template-columns: 1fr; }
+      .hero--full { min-height: calc(100svh - 110px); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="brand">Body Scent</a>
+      <nav class="nav">
+        <a href="index.html" class="is-active">หน้าแรก</a>
+        <a href="product.html">สินค้า</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero hero--full">
+      <div class="container">
+        <span class="eyebrow">Body Scent</span>
+        <h1>กลิ่นหอมที่กลมกลืนไปกับตัวคุณ</h1>
+        <hr class="divider">
+        <p class="lead">น้ำหอมฉีดตัวและโรลออน เลือกกลิ่นจากอารมณ์ที่คุณอยากเป็นในวันนี้</p>
+        <a href="product.html" class="btn">ดูสินค้าทั้งหมด</a>
+      </div>
+    </section>
+
+    <!-- Moods -->
+    <section class="section section--white">
+      <div class="container">
+        <div class="section-head text-center">
+          <span class="eyebrow">Choose Your Mood</span>
+          <h2>วันนี้อยากรู้สึกแบบไหน</h2>
+          <hr class="divider">
+          <p class="lead">เลือกกลิ่นจากอารมณ์ ไม่ต้องรู้จักโน้ตน้ำหอมให้ยุ่งยาก</p>
+        </div>
+
+        <div class="mood-grid">
+          <a href="product.html?mood=fresh" class="mood-card" data-mood="fresh">
+            <span class="mood-dot"></span>
+            <h3>Fresh</h3>
+            <span class="mood-line"></span>
+            <p>ตื่นตัว โปร่ง สะอาด เบาสบาย</p>
+            <span class="mood-card__link">ดูสินค้า →</span>
+          </a>
+
+          <a href="product.html?mood=sweet" class="mood-card" data-mood="sweet">
+            <span class="mood-dot"></span>
+            <h3>Sweet</h3>
+            <span class="mood-line"></span>
+            <p>อ่อนโยน อบอุ่น หวานแผ่วเบา</p>
+            <span class="mood-card__link">ดูสินค้า →</span>
+          </a>
+
+          <a href="product.html?mood=confident" class="mood-card" data-mood="confident">
+            <span class="mood-dot"></span>
+            <h3>Confident</h3>
+            <span class="mood-line"></span>
+            <p>นิ่ง สะอาด ดูดี พร้อมเจอผู้คน</p>
+            <span class="mood-card__link">ดูสินค้า →</span>
+          </a>
+
+          <a href="product.html?mood=romance" class="mood-card" data-mood="romance">
+            <span class="mood-dot"></span>
+            <h3>Romance</h3>
+            <span class="mood-line"></span>
+            <p>อบอุ่น น่าหลงใหล ชวนให้จดจำ</p>
+            <span class="mood-card__link">ดูสินค้า →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="brand">Body Scent</span>
+      <p class="mb-0">&copy; 2026 Body Scent. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
